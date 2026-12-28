@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.js", "test": "node test.js" },
+  "devDependencies": {
+    "@fontsource-variable/instrument-sans": "^5.2.0",
+    "@fontsource/gloock": "^5.2.0",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  }
+}

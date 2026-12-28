@@ -32,8 +32,24 @@ jobs:
       - run: cmake --build build -j4
       - run: ctest --test-dir build --output-on-failure
 
+  web:
+    runs-on: ubuntu-24.04
+    env:
+      WASI_SDK_PATH: /tmp/wasi-sdk
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - run: |
+          mkdir $WASI_SDK_PATH
+          curl -sSL https://github.com/WebAssembly/wasi-sdk/releases/download/wasi-sdk-29/wasi-sdk-29.0-x86_64-linux.tar.gz |
+            tar xz --strip-components 1 -C $WASI_SDK_PATH
+      - run: npm ci && npm run build && npm test
+        working-directory: web
+
   format:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
-      - run: clang-format-18 --dry-run --Werror src/* sim/* server/* tests/*.cc
+      - run: clang-format-18 --dry-run --Werror src/* sim/* server/* tests/*.cc web/*.cc

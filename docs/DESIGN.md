@@ -10,6 +10,7 @@
 | `src/disk.h` | What storage needs from an operating system. There is a real one and a simulated one. |
 | `server/` | Sockets and a loop around a node. |
 | `sim/` | A world around several nodes, and the checker for the answers. |
+| `web/` | The live page. The nodes and the simulated disks are compiled to WebAssembly. |
 
 The server and the simulator run the same node. What only the server has is the network code and
 the few system calls in `disk.cc`. These are tested by the real cluster.

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>parley: kill any server</title>
+<meta name="description" content="A real replicated database in your browser. Strike its servers with lightning, cut their cables, rot their disks, and watch it keep every promise.">
+<style>
+/*FONTS*/
+:root { --ink: #f6ead4; --soft: #b9bdd6; --gold: #ffb84d; --night: rgba(9, 13, 32, .58); --edge: rgba(246, 234, 212, .16); }
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: #060a18; color: var(--ink); font: 500 16px/1.45 'Instrument Sans Variable', system-ui, sans-serif; }
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; cursor: crosshair; touch-action: manipulation; }
+header { position: fixed; top: max(26px, env(safe-area-inset-top)); left: 34px; pointer-events: none; }
+h1 { font: 400 58px/1 Gloock, serif; }
+header p { color: var(--soft); margin-top: 8px; max-width: 30ch; }
+header a { color: var(--ink); pointer-events: auto; text-underline-offset: 3px; }
+dl { position: fixed; top: max(30px, env(safe-area-inset-top)); right: 34px; display: grid; grid-template-columns: auto auto; gap: 2px 12px; align-items: baseline; text-align: right; }
+dt { grid-column: 2; color: var(--soft); text-align: left; }
+dd { grid-column: 1; font: 400 27px/1.2 Gloock, serif; font-variant-numeric: tabular-nums; }
+dt, dd { grid-row: span 1; }
+.none { color: #7fe3b0; }
+.bad { color: #ff5a4a; }
+#story { position: fixed; left: 50%; bottom: 128px; transform: translateX(-50%); width: min(780px, 90vw); text-align: center; font: 400 29px/1.28 Gloock, serif; text-shadow: 0 2px 26px #050816, 0 0 6px #050816; text-wrap: balance; transition: opacity .35s, filter .35s; pointer-events: none; }
+#story.change { opacity: 0; filter: blur(7px); }
+nav { position: fixed; left: 50%; bottom: max(34px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; gap: 10px; }
+button { font: inherit; font-weight: 600; color: var(--ink); background: var(--night); border: 1px solid var(--edge); border-radius: 12px; padding: 14px 20px; min-height: 50px; backdrop-filter: blur(14px); cursor: pointer; white-space: nowrap; transition: background .2s, border-color .2s, transform .1s, box-shadow .2s; }
+button:hover { background: rgba(40, 46, 88, .72); border-color: rgba(246, 234, 212, .4); }
+button:active { transform: scale(.96); }
+button:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+button[aria-pressed=true] { background: #5d1f33; border-color: #ff7f6b; }
+#strike { background: var(--gold); color: #1b1024; border-color: transparent; box-shadow: 0 0 34px rgba(255, 184, 77, .45); }
+#strike:hover { background: #ffd08a; box-shadow: 0 0 60px rgba(255, 184, 77, .8); }
+aside { position: fixed; right: 34px; bottom: max(34px, env(safe-area-inset-bottom)); display: flex; gap: 8px; }
+aside button { padding: 10px 14px; min-height: 44px; font-weight: 500; }
+.label { position: fixed; left: 0; top: 0; text-align: center; pointer-events: none; text-shadow: 0 1px 12px #050816, 0 0 4px #050816; white-space: nowrap; will-change: transform; }
+.label b { display: block; font: 400 21px/1.15 Gloock, serif; }
+.label span { font-size: 14px; color: var(--soft); }
+dialog { margin: auto; max-width: 560px; color: var(--ink); background: rgba(12, 17, 40, .92); border: 1px solid var(--edge); border-radius: 18px; padding: 30px 32px; backdrop-filter: blur(20px); }
+dialog::backdrop { background: rgba(4, 6, 16, .55); }
+dialog h2 { font: 400 28px/1.2 Gloock, serif; margin-bottom: 14px; }
+dialog p { color: #d9d6e2; margin-bottom: 13px; }
+dialog i { font-style: normal; display: inline-block; width: 30px; height: 8px; border-radius: 2px; margin-right: 8px; vertical-align: 2px; }
+@media (max-width: 1420px) { aside { bottom: auto; top: 172px; flex-direction: column; align-items: flex-end; } }
+@media (max-width: 720px) {
+  header { left: 18px; } h1 { font-size: 40px; } header p { display: none; }
+  dl { right: 18px; gap: 0 8px; } dd { font-size: 20px; } dt { font-size: 14px; }
+  aside { right: 18px; top: 128px; }
+  #story { font-size: 21px; bottom: 172px; }
+  nav { display: grid; grid-template-columns: 1fr 1fr; width: calc(100% - 28px); } nav button { padding: 12px 8px; }
+}
+@media (max-height: 520px) {
+  header p { display: none; } h1 { font-size: 34px; } header, dl { top: 14px; } dd { font-size: 19px; } dt { font-size: 13px; }
+  aside { flex-direction: row; top: 14px; right: auto; left: 50%; transform: translateX(-50%); } aside button { padding: 8px 12px; }
+  #story { font-size: 20px; bottom: 74px; } nav { display: flex; width: auto; bottom: 14px; } nav button { padding: 8px 14px; min-height: 44px; }
+}
+</style>
+</head>
+<body>
+<canvas id="view" aria-label="Lighthouses in a storm, one for each server"></canvas>
+<header>
+  <h1>parley</h1>
+  <p>A real replicated database, running in this page. <a href="https://github.com/zuhaib2525/parley">See the code</a></p>
+</header>
+<dl>
+  <dd id="written">0</dd><dt>writes confirmed</dt>
+  <dd id="checked">0</dd><dt>reads checked</dt>
+  <dd id="wrong" class="none">0</dd><dt>wrong or lost</dt>
+</dl>
+<p id="story" role="status"></p>
+<nav aria-label="Disasters">
+  <button id="strike">Strike the leader</button>
+  <button id="cut" aria-pressed="false">Cut its cables</button>
+  <button id="rot">Rot a disk</button>
+  <button id="chaos" aria-pressed="false">Unleash everything</button>
+</nav>
+<aside>
+  <button id="size">5 servers</button>
+  <button id="sound" aria-pressed="false">Sound</button>
+  <button id="help">What is this?</button>
+</aside>
+<dialog id="about">
+  <h2>Three servers, one promise</h2>
+  <p>Each lighthouse is a server of a database. They keep the same data, and a write is confirmed only once a majority has it on disk. This is the C++ of the project itself, compiled for the browser and slowed down so that you can watch.</p>
+  <p>The stack beside a tower is its log. Each brick is an entry, and each colour a term, which is one leader's time in office.</p>
+  <p><i style="background:#ffb84d"></i>confirmed by a majority<br><i style="background:#5b4730"></i>not yet confirmed<br><i style="background:#ff1f2e"></i>lost by the disk, to be fetched from the others</p>
+  <p>Three clients keep writing and reading. After each write, a read must return exactly what was confirmed last. If one ever does not, the counter in the corner goes up.</p>
+  <p>Click a lighthouse to strike it.</p>
+  <form method="dialog"><button autofocus>Back to the storm</button></form>
+</dialog>
+<script type="module">/*SCRIPT*/</script>
+</body>
+</html>

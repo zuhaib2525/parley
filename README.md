@@ -1,6 +1,9 @@
-![parley](docs/parley.svg)
+<a href="https://zuhaib2525.github.io/parley/"><img src="docs/storm.webp" width="100%" alt="Lightning strikes a lighthouse. The other two elect a new leader, and the damaged log of a third is repaired."></a>
 
 # parley
+
+**[Strike the servers yourself](https://zuhaib2525.github.io/parley/).** The page runs the C++ of this
+repository, compiled for the browser. Each lighthouse is a server and the stack beside it is its log.
 
 A replicated key-value store in C++20 that survives crashes, network splits and damaged disks.
 
@@ -138,6 +141,8 @@ build/parley-server 2 data2 localhost:7000 localhost:7001 localhost:7002 &
 build/parley-client localhost:7000,localhost:7001,localhost:7002 put greeting hello
 build/parley-client localhost:7000,localhost:7001,localhost:7002 get greeting
 ```
+
+To watch it, open `docs/index.html` in a browser. It needs neither a server nor the internet.
 
 It needs a compiler with C++20 and runs on Linux and macOS, on x86-64 and ARM64.
 
