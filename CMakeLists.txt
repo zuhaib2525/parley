@@ -20,7 +20,7 @@ endif()
 find_package(Threads REQUIRED)
 
 add_library(parley src/codec.cc src/disk.cc src/node.cc src/replica.cc src/storage.cc src/store.cc)
-add_library(parley_world sim/linear.cc sim/world.cc)
+add_library(parley_world sim/disk.cc sim/linear.cc sim/world.cc)
 target_link_libraries(parley_world PUBLIC parley)
 
 add_executable(parley-sim sim/main.cc)

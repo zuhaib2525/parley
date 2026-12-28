@@ -153,7 +153,7 @@ def main():
                         text = text.replace(old, new)
                     (copy / part / path.name).write_text(text)
             files = [str(copy / "src" / f"{s}.cc") for s in SOURCES]
-            files += [str(copy / "sim" / f"{s}.cc") for s in ("linear", "world", "main")]
+            files += [str(copy / "sim" / f"{s}.cc") for s in ("disk", "linear", "world", "main")]
             program = str(copy / "sim-with-bug")
             subprocess.run(["c++", "-std=c++20", "-O2", "-w", *files, "-o", program, "-pthread"], check=True)
             began = time.time()

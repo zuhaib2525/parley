@@ -121,6 +121,7 @@ void TestEveryCrash() {
       std::string error;
       std::optional<Storage> storage = Storage::Open(&disk, &found, &snapshot, &error);
       disk.crash_after = at;
+      disk.power_loss = [] { throw Crash{}; };
       std::string before;
       std::string after;
       bool crashed = false;

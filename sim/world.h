@@ -12,41 +12,12 @@
 #include <vector>
 
 #include "../src/node.h"
+#include "disk.h"
 #include "linear.h"
 
 namespace parley {
 
 struct Crash {};  // Thrown out of a node when its power goes.
-
-// Keeps in mind what has been synced. A crash decides about the rest sector by sector.
-class SimDisk : public Disk {
- public:
-  static constexpr uint64_t kSector = 512;
-
-  std::vector<std::string> List() override;
-  std::string Read(const std::string& file, uint64_t offset, uint64_t size) override;
-  uint64_t Size(const std::string& file) override;
-  void Write(const std::string& file, uint64_t offset, std::string_view data) override;
-  void Sync(const std::string& file) override;
-  void Remove(const std::string& file) override;
-
-  void Lose(std::mt19937_64* random);
-  // Damages a random sector. Returns false if there is nothing to damage.
-  bool Rot(std::mt19937_64* random);
-  SimDisk Durable() const;
-
-  // The number of writes, syncs and removals until the power goes. Negative for never.
-  int64_t crash_after = -1;
-
- private:
-  struct File {
-    std::string durable;
-    std::string current;
-    std::vector<std::pair<uint64_t, std::string>> pending;
-  };
-  void Step();
-  std::map<std::string, File> files_;
-};
 
 struct Statistics {
   uint64_t operations = 0;
@@ -123,7 +94,6 @@ class World {
   void Trouble();
   void Heal();
   void Spoil(NodeId id);
-  bool Survivable();
 
   void OnApply(NodeId id, Index index, const Entry& entry);
   void CheckLeader(NodeId id);
