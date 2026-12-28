@@ -1,0 +1,16 @@
+name: macOS
+
+# On its own, because these machines are often busy for longer than GitHub is willing to wait.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 3 * * 1"
+
+jobs:
+  test:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v5
+      - run: cmake -S . -B build -DCMAKE_CXX_FLAGS=-Werror
+      - run: cmake --build build -j4
+      - run: ctest --test-dir build --output-on-failure
