@@ -60,19 +60,19 @@ dialog i { font-style: normal; display: inline-block; width: 30px; height: 8px; 
 <canvas id="view" aria-label="Lighthouses in a storm, one for each server"></canvas>
 <header>
   <h1>parley</h1>
-  <p>A real replicated database, running in this page. <a href="https://github.com/zuhaib2525/parley">See the code</a></p>
+  <p>A database that remembers everything, even when its servers die. Click one to strike it. <a href="https://github.com/zuhaib2525/parley">See the code</a></p>
 </header>
 <dl>
   <dd id="written">0</dd><dt>writes confirmed</dt>
   <dd id="checked">0</dd><dt>reads checked</dt>
-  <dd id="wrong" class="none">0</dd><dt>wrong or lost</dt>
+  <dd id="wrong" class="none">0</dd><dt>lost or wrong</dt>
 </dl>
 <p id="story" role="status"></p>
 <nav aria-label="Disasters">
   <button id="strike">Strike the leader</button>
   <button id="cut" aria-pressed="false">Cut its cables</button>
-  <button id="rot">Rot a disk</button>
-  <button id="chaos" aria-pressed="false">Unleash everything</button>
+  <button id="rot">Destroy data on a disk</button>
+  <button id="chaos" aria-pressed="false">All at once</button>
 </nav>
 <aside>
   <button id="size">5 servers</button>
@@ -80,13 +80,14 @@ dialog i { font-style: normal; display: inline-block; width: 30px; height: 8px; 
   <button id="help">What is this?</button>
 </aside>
 <dialog id="about">
-  <h2>Three servers, one promise</h2>
-  <p>Each lighthouse is a server of a database. They keep the same data, and a write is confirmed only once a majority has it on disk. This is the C++ of the project itself, compiled for the browser and slowed down so that you can watch.</p>
-  <p>The stack beside a tower is its log. Each brick is an entry, and each colour a term, which is one leader's time in office.</p>
-  <p><i style="background:#ffb84d"></i>confirmed by a majority<br><i style="background:#5b4730"></i>not yet confirmed<br><i style="background:#ff1f2e"></i>lost by the disk, to be fetched from the others</p>
-  <p>Three clients keep writing and reading. After each write, a read must return exactly what was confirmed last. If one ever does not, the counter in the corner goes up.</p>
-  <p>Click a lighthouse to strike it.</p>
-  <form method="dialog"><button autofocus>Back to the storm</button></form>
+  <h2>Can you make this database forget?</h2>
+  <p><b>The problem.</b> Servers die, cables break and disks go bad. A bank still may not forget a single payment.</p>
+  <p><b>The idea.</b> Several servers keep the same data. A write counts only when most of them have it. If the leader dies, the others vote for a new one. If a disk goes bad, the server notices and gets the lost parts back from the others.</p>
+  <p>Each lighthouse here is a server. The stack beside it is its data:</p>
+  <p><i style="background:#ffb84d"></i>safe, since most servers have it<br><i style="background:#ff1f2e"></i>destroyed, and being fetched from the others</p>
+  <p>The colour of the stack changes with every new leader. Meanwhile, clients keep writing and check that nothing is missing. The counter in the corner shows what they find.</p>
+  <p>Nothing here is staged. This is the real program, compiled for the browser and slowed down so that you can watch.</p>
+  <form method="dialog"><button autofocus>Start the storm</button></form>
 </dialog>
 <script type="module">/*SCRIPT*/</script>
 </body>

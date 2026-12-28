@@ -5,6 +5,12 @@
 **[Strike the servers yourself](https://zuhaib2525.github.io/parley/).** The page runs the C++ of this
 repository, compiled for the browser. Each lighthouse is a server and the stack beside it is its log.
 
+**In one minute.** Servers die, cables break and disks go bad, and still a bank may not forget a
+payment. So several servers keep the same data, and a write counts only when most of them have it. If
+the leader dies, the others elect a new one. If a disk goes bad, the server notices what is missing
+and gets it back from the others. This has been tested against 1.78 million simulated crashes and
+2.5 million destroyed disk sectors.
+
 A replicated key-value store in C++20 that survives crashes, network splits and damaged disks.
 
 Three or five servers keep the same data. As long as a majority of them is up and connected,

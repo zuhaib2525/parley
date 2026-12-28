@@ -68,7 +68,7 @@ function begin(count) {
     return label;
   });
   state = cluster.state();
-  story.say(count === 3 ? 'Three servers. Any one of them may die.' : 'Five servers. Any two of them may die.', true);
+  story.say(count === 3 ? 'Three servers. Any one of them may die, and nothing is lost.' : 'Five servers. Any two of them may die, and nothing is lost.', true);
 }
 
 const up = () => state.nodes.filter((node) => node.up).length;
@@ -90,12 +90,12 @@ function strike(id) {
   sound.thunder();
   const left = up() - 1;
   if (left <= servers / 2) {
-    story.say(`${left === 0 ? 'Every server is down' : 'There is no majority any more'}. The cluster stops answering, because a guess could be wrong.`, true);
+    story.say(`${left === 0 ? 'Every server is down' : 'Most servers are down'}. The database pauses, because a guess could be wrong. It goes on when they are back.`, true);
     stuck = true;
   } else if (led) {
     story.say(`${name(id)} was the leader, and it is gone.`, true);
   } else {
-    story.say(`${name(id)} is down. The others are still a majority, so nothing stops.`, true);
+    story.say(`${name(id)} is down. Most servers are still there, so nothing stops.`, true);
   }
 }
 
@@ -107,7 +107,7 @@ function rot(id) {
   }
   scene.spoil(id);
   sound.crackle();
-  story.say(`Part of the disk of ${name(id)} has turned to garbage.`, true);
+  story.say(`Part of the data of ${name(id)} is destroyed.`, true);
 }
 
 function cut() {
@@ -119,7 +119,7 @@ function cut() {
     isolated = leader() >= 0 ? leader() : anyone();
     if (isolated === undefined) return void (isolated = null);
     cluster.isolate(isolated);
-    story.say(`${name(isolated)} still runs, but nobody can hear it. It must not confirm anything alone.`, true);
+    story.say(`${name(isolated)} is cut off. It still runs, but alone it may not confirm anything.`, true);
     sound.snap();
   }
   $('cut').textContent = isolated === null ? 'Cut its cables' : 'Mend the cables';
@@ -147,17 +147,17 @@ function happened(event, speed) {
     const waited = leaderless / 1000;
     scene.ring(node, termColor(amount));
     sound.horn();
-    story.say(waited > 1 ? `${name(node)} has won the vote. Writes go on, ${waited.toFixed(1)} seconds later.` : `${name(node)} leads.`);
+    story.say(waited > 1 ? `${name(node)} is the new leader. Work goes on after ${waited.toFixed(1)} seconds.` : `${name(node)} leads.`);
     leaderless = 0;
     noticed = stuck = false;
   } else if (what === 'start') {
     scene.ring(node, amount ? '#ff3b3b' : '#9fd4ff');
-    story.say(amount ? `${name(node)} is back. Its checksums tell it that data is missing.` : `${name(node)} is back and catches up.`);
+    story.say(amount ? `${name(node)} is back. It notices that data is missing, and asks the others.` : `${name(node)} is back, and gets what it missed.`);
   } else if (what === 'repaired') {
     scene.ring(node, '#7dffb2');
     scene.spray(scene.towers[node].lamp, 90, new scene.towers[node].color.constructor('#7dffb2'), 4, 0.35, 1.6);
     sound.chime();
-    story.say(`${name(node)} is whole again. The others had copies of everything it had lost.`);
+    story.say(`${name(node)} has everything back. The others had copies.`);
   }
 }
 
@@ -170,7 +170,7 @@ function hud() {
     const [x, y] = scene.place(id);
     labels[id].style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
     const damaged = node.up && node.log.some((term) => term < 0);
-    const role = !node.up ? 'down' : damaged ? 'repairing its disk' : node.cut ? 'cut off' : node.leads ? `leads term ${node.term}` : node.follows ? 'follows' : 'looks for a leader';
+    const role = !node.up ? 'down' : damaged ? 'repairing its disk' : node.cut ? 'cut off' : node.leads ? 'leads' : node.follows ? 'follows' : 'looks for a leader';
     labels[id].lastChild.textContent = role;
     labels[id].style.opacity = node.up ? 1 : 0.55;
   });
@@ -199,7 +199,7 @@ function frame(time) {
     leaderless += passed;
     if (leaderless > 1300 && !noticed && enough() && up() > servers / 2 && !stuck) {
       noticed = true;
-      story.say('The others have noticed the silence. They are voting.');
+      story.say('The others notice the silence, and vote for a new leader.');
     }
   } else {
     leaderless = 0;
@@ -221,7 +221,7 @@ $('rot').onclick = () => {
 $('chaos').onclick = () => {
   chaos = chaos ? 0 : performance.now();
   $('chaos').setAttribute('aria-pressed', Boolean(chaos));
-  $('chaos').textContent = chaos ? 'Calm the storm' : 'Unleash everything';
+  $('chaos').textContent = chaos ? 'Calm the storm' : 'All at once';
 };
 $('size').onclick = () => begin(servers === 3 ? 5 : 3);
 $('sound').onclick = () => $('sound').setAttribute('aria-pressed', sound.toggle());
@@ -234,8 +234,9 @@ addEventListener('pointermove', (event) => scene.pointer.set((event.clientX / in
 addEventListener('resize', () => scene.resize());
 
 begin(3);
-story.say('These servers have promised never to lose a confirmed write.', true);
-story.say('Go on. Strike the leader.');
+story.say('Three servers keep the same data. The golden one leads.', true);
+story.say('Strike it with lightning. Nothing will be lost.');
+if (!location.hash.includes('still')) $('about').showModal();
 if (!location.hash.includes("still")) requestAnimationFrame(frame);
 // For tests.
 window.parley = { scene, cluster, strike, rot, cut, frame, begin, get state() { return state; } };
