@@ -1,0 +1,13 @@
+      150000 runs
+    85515291 operations answered
+    70058960 entries agreed on
+     1000382 elections
+     1783551 crashes
+      363295 of them in the middle of writing
+      314174 network cuts
+     2546306 sectors gone bad
+      300020 starts with damaged data
+  1453413872 messages
+    81868973 of them lost
+     3976076 simulated seconds
+      1295.7 real seconds

@@ -1,0 +1,128 @@
+[
+ {
+  "bug": "votes are sent before they are on the disk",
+  "found": true,
+  "runs": 38,
+  "seconds": 0.63,
+  "symptom": "the leader of term 4 lacks the committed entry 16"
+ },
+ {
+  "bug": "a node votes twice in a term",
+  "found": true,
+  "runs": 40,
+  "seconds": 0.6,
+  "symptom": "two leaders in term 3"
+ },
+ {
+  "bug": "votes are given without comparing logs",
+  "found": true,
+  "runs": 1,
+  "seconds": 0.0,
+  "symptom": "the leader of term 2 lacks the committed entry 1"
+ },
+ {
+  "bug": "entries of earlier terms are committed by counting copies",
+  "found": true,
+  "runs": 1773,
+  "seconds": 28.47,
+  "symptom": "the leader of term 8 lacks the committed entry 1"
+ },
+ {
+  "bug": "a command that is sent again is carried out again",
+  "found": true,
+  "runs": 4,
+  "seconds": 0.05,
+  "symptom": "the answers for key c contradict each other"
+ },
+ {
+  "bug": "an old message cuts off newer entries",
+  "found": true,
+  "runs": 1,
+  "seconds": 0.3,
+  "symptom": "a client got no answer although everything works"
+ },
+ {
+  "bug": "a follower believes the commit index without checking its own log",
+  "found": true,
+  "runs": 10,
+  "seconds": 0.14,
+  "symptom": "two nodes have applied different entries at 281"
+ },
+ {
+  "bug": "a leader answers reads without asking the others",
+  "found": true,
+  "runs": 9765,
+  "seconds": 163.01,
+  "symptom": "the answers for key c contradict each other"
+ },
+ {
+  "bug": "a new leader answers reads before it knows what is committed",
+  "found": true,
+  "runs": 3,
+  "seconds": 0.05,
+  "symptom": "the answers for key b contradict each other"
+ },
+ {
+  "bug": "a snapshot replaces newer entries as well",
+  "found": true,
+  "runs": 72,
+  "seconds": 1.15,
+  "symptom": "the leader of term 4 lacks the committed entry 228"
+ },
+ {
+  "bug": "snapshots forget which commands were carried out",
+  "found": true,
+  "runs": 5,
+  "seconds": 0.06,
+  "symptom": "the answers for key a contradict each other"
+ },
+ {
+  "bug": "the log is cut at the first damaged entry",
+  "found": true,
+  "runs": 1,
+  "seconds": 0.01,
+  "symptom": "the leader of term 6 lacks the committed entry 4"
+ },
+ {
+  "bug": "there is one copy of the vote",
+  "found": true,
+  "runs": 1,
+  "seconds": 0.0,
+  "symptom": "the leader of term 12 lacks the committed entry 2"
+ },
+ {
+  "bug": "headers are written before the data is safe",
+  "found": true,
+  "runs": 6,
+  "seconds": 0.1,
+  "symptom": "a client got no answer although everything works"
+ },
+ {
+  "bug": "leftovers of a replaced log are taken for a part of the new one",
+  "found": true,
+  "runs": 4590,
+  "seconds": 73.86,
+  "symptom": "the leader of term 8 lacks the committed entry 2"
+ },
+ {
+  "bug": "damage after the end of the log is taken for a lost entry (found this way)",
+  "found": true,
+  "runs": 55,
+  "seconds": 0.91,
+  "symptom": "node 2 cannot start: both headers of the last entry are damaged"
+ },
+ {
+  "bug": "nobody can rebuild a snapshot because nobody knows it was committed (found this way)",
+  "found": true,
+  "runs": 20963,
+  "seconds": 348.71,
+  "symptom": "a client got no answer although everything works"
+ },
+ {
+  "bug": "the leader does not know it either (found this way)",
+  "found": true,
+  "runs": 14718,
+  "seconds": 244.35,
+  "symptom": "a client got no answer although everything works"
+ }
+]

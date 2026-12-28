@@ -1,0 +1,96 @@
+{
+ "machine": "Linux x86_64, 2 processors",
+ "microseconds to write 256 bytes and sync": 62,
+ "parley": [
+  {
+   "clients": 1,
+   "bytes": 256,
+   "reads": 0,
+   "per_second": 2272,
+   "p50_ms": 0.39,
+   "p99_ms": 1.32,
+   "max_ms": 6.54
+  },
+  {
+   "clients": 16,
+   "bytes": 256,
+   "reads": 0,
+   "per_second": 20516,
+   "p50_ms": 0.71,
+   "p99_ms": 2.11,
+   "max_ms": 10.83
+  },
+  {
+   "clients": 256,
+   "bytes": 256,
+   "reads": 0,
+   "per_second": 75319,
+   "p50_ms": 3.2,
+   "p99_ms": 7.34,
+   "max_ms": 35.52
+  },
+  {
+   "clients": 256,
+   "bytes": 256,
+   "reads": 50,
+   "per_second": 93120,
+   "p50_ms": 2.62,
+   "p99_ms": 5.23,
+   "max_ms": 28.77
+  },
+  {
+   "clients": 256,
+   "bytes": 256,
+   "reads": 100,
+   "per_second": 291808,
+   "p50_ms": 0.85,
+   "p99_ms": 1.54,
+   "max_ms": 11.93
+  },
+  {
+   "clients": 1000,
+   "bytes": 1024,
+   "reads": 0,
+   "per_second": 51874,
+   "p50_ms": 19.07,
+   "p99_ms": 35.8,
+   "max_ms": 59.93
+  }
+ ],
+ "etcd check perf --load xl": [
+  {
+   "per_second": 4603,
+   "output": [
+    " 59 / 60   98.33%",
+    " 60 / 60  100.00% 1m0s",
+    "FAIL: Throughput too low: 4603 writes/s",
+    "Slowest request took too long: 1.066015s",
+    "Stddev too high: 0.116152s",
+    "FAIL"
+   ]
+  },
+  {
+   "per_second": 4446,
+   "output": [
+    " 59 / 60   98.33%",
+    " 60 / 60  100.00% 1m0s",
+    "FAIL: Throughput too low: 4446 writes/s",
+    "Slowest request took too long: 1.128434s",
+    "Stddev too high: 0.113563s",
+    "FAIL"
+   ]
+  },
+  {
+   "per_second": 4628,
+   "output": [
+    " 59 / 60   98.33%",
+    " 60 / 60  100.00% 1m0s",
+    "FAIL: Throughput too low: 4628 writes/s",
+    "Slowest request took too long: 0.747124s",
+    "Stddev too high: 0.103762s",
+    "FAIL"
+   ]
+  }
+ ],
+ "etcd": "3.5.17"
+}
